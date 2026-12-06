@@ -10,7 +10,7 @@ build    = "cd tools && go test ./...  ·  go build -o ../.nxsite ./nxsite && ..
 infra    = "cd infra && terraform init -backend=false && terraform validate && terraform test   (8 offline tests)"
 active   = "none; open: default branch is main so the daily cron in azure-static-web-apps.yml on dev will not fire until default becomes dev"
 handoff  = "docs/HANDOFF.md: read first when resuming"
-last_commit = "542bdd9 site: scope header nav styles to #nav; NXS on-page nav no longer fixed over the header (2026-12-06)"
+last_commit = "d10a7d7 content: add nx-station to tools.toml (2026-12-06)"
 
 [rules]
 plan_first      = "write [planned.<name>] + an HTML review page; build only after an explicit 'yes'"

@@ -27,6 +27,23 @@ github      = "https://github.com/nex-ovia/genome"
 cta         = "Explore genome"
 
 [[tool]]
+id          = "nx-station"
+name        = "nx-station"
+tagline     = "Start Claude Code sessions on your own machines from your phone or the web. No Desktop app."
+status      = "available"
+description = "nx-station keeps Claude Code Remote Control servers running for the folders you choose on each device, named device-root (e.g. mini-nexovia), so the Claude app and claude.ai can start sessions that run locally with your own tools and config. Only the roots you mark always-on stay up; repo servers start on demand, one worktree per session. Claude Code only, macOS."
+features    = [
+  "Named roots per device, mapped to your claude.ai Projects",
+  "Always-on roots kept up by launchd; repos started on demand",
+  "Worktree per session for git repos, bounded server counts",
+  "Manage from any Claude session via the /nx-station skill",
+  "Single Go binary · brew install nex-ovia/tap/nx-station"
+]
+site        = "https://github.com/nex-ovia/nx-station"
+github      = "https://github.com/nex-ovia/nx-station"
+cta         = "Get nx-station"
+
+[[tool]]
 id          = "cli"
 name        = "NXS CLI"
 tagline     = "Scaffold, validate, visualise, and document any project from a single declaration."

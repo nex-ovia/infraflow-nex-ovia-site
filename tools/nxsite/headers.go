@@ -15,6 +15,26 @@ import (
 // inlineScriptRe captures inline <script> bodies; scripts with src= or a non-JS type are skipped.
 var inlineScriptRe = regexp.MustCompile(`(?is)<script(\s[^>]*)?>(.*?)</script>`)
 
+// inlineStyleRe captures the body of every <style> element.
+var inlineStyleRe = regexp.MustCompile(`(?is)<style(\s[^>]*)?>(.*?)</style>`)
+
+// InlineStyleHashes returns CSP 'sha256-…' sources for every inline <style> block in pages.
+func InlineStyleHashes(pages []string) []string {
+	set := map[string]bool{}
+	for _, p := range pages {
+		for _, m := range inlineStyleRe.FindAllStringSubmatch(p, -1) {
+			sum := sha256.Sum256([]byte(m[2]))
+			set["'sha256-"+base64.StdEncoding.EncodeToString(sum[:])+"'"] = true
+		}
+	}
+	out := make([]string, 0, len(set))
+	for s := range set {
+		out = append(out, s)
+	}
+	sort.Strings(out)
+	return out
+}
+
 // InlineScriptHashes returns CSP 'sha256-…' sources for every executable inline script in pages.
 func InlineScriptHashes(pages []string) []string {
 	set := map[string]bool{}
@@ -37,16 +57,17 @@ func InlineScriptHashes(pages []string) []string {
 }
 
 // CSP builds the Content-Security-Policy. Scripts: self + hashed inline scripts + Cloudflare Web
-// Analytics. No 'unsafe-inline' or 'unsafe-eval' for scripts. Inline style attributes are allowed
-// because the hand-written pages use them; styles can't execute code.
-func CSP(scriptHashes []string) string {
+// Analytics. Styles: self + hashed <style> blocks only (no 'unsafe-inline'). Fonts are self-hosted,
+// so no third-party font hosts are allowed.
+func CSP(scriptHashes, styleHashes []string) string {
 	script := append([]string{"'self'"}, scriptHashes...)
 	script = append(script, "https://static.cloudflareinsights.com")
+	style := append([]string{"'self'"}, styleHashes...)
 	return strings.Join([]string{
 		"default-src 'self'",
 		"script-src " + strings.Join(script, " "),
-		"style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-		"font-src 'self' https://fonts.gstatic.com",
+		"style-src " + strings.Join(style, " "),
+		"font-src 'self'",
 		"img-src 'self' data:",
 		"connect-src 'self' https://cloudflareinsights.com",
 		"object-src 'none'",
@@ -58,11 +79,11 @@ func CSP(scriptHashes []string) string {
 }
 
 // HeadersFile renders the Cloudflare Pages _headers file.
-func HeadersFile(scriptHashes []string) string {
+func HeadersFile(scriptHashes, styleHashes []string) string {
 	var b strings.Builder
 	fmt.Fprintf(&b, "/*\n")
 	for _, h := range [][2]string{
-		{"Content-Security-Policy", CSP(scriptHashes)},
+		{"Content-Security-Policy", CSP(scriptHashes, styleHashes)},
 		{"Strict-Transport-Security", "max-age=31536000; includeSubDomains"},
 		{"X-Content-Type-Options", "nosniff"},
 		{"X-Frame-Options", "DENY"},

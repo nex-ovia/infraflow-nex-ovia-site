@@ -64,9 +64,9 @@ func Build(root, out, aiPolicy string, now time.Time) error {
 	render := func(outPath, page, route string, in HeadInput) string {
 		page = RenderLayout(page, s.Nav, s.Footer, route, routes)
 		in.SiteName = c.Site.Name
-			if in.URL == "" {
-				in.URL = base + route
-			}
+		if in.URL == "" {
+			in.URL = base + route
+		}
 		in.JSONLD = append([]any{SiteGraph(c)}, in.JSONLD...)
 		tags, err := HeadTags(in)
 		if err != nil {
@@ -198,7 +198,7 @@ func Build(root, out, aiPolicy string, now time.Time) error {
 	}
 	w.file("feed.xml", feed)
 	w.file("llms.txt", []byte(LLMSTxt(c, s.Pages, s.Posts)))
-	w.file("_headers", []byte(HeadersFile(InlineScriptHashes(htmlOut))))
+	w.file("_headers", []byte(HeadersFile(InlineScriptHashes(htmlOut), InlineStyleHashes(htmlOut))))
 	w.file("_redirects", []byte(RedirectsFile()))
 	swa, err := StaticWebAppConfig()
 	if err != nil {
@@ -209,7 +209,31 @@ func Build(root, out, aiPolicy string, now time.Time) error {
 		w.copy(filepath.Join(root, f), f)
 	}
 	w.copyBrand(root)
+	w.copyFonts(root)
 	return w.err
+}
+
+// copyFonts copies the self-hosted fonts/ directory (fonts.css and woff2 files) to /fonts/.
+// A missing fonts/ directory is not an error.
+func (w *writer) copyFonts(root string) {
+	if w.err != nil {
+		return
+	}
+	dir := filepath.Join(root, "fonts")
+	if _, err := os.Stat(dir); os.IsNotExist(err) {
+		return
+	}
+	w.err = filepath.WalkDir(dir, func(p string, d fs.DirEntry, err error) error {
+		if err != nil || d.IsDir() {
+			return err
+		}
+		rel, err := filepath.Rel(root, p)
+		if err != nil {
+			return err
+		}
+		w.copy(p, filepath.ToSlash(rel))
+		return w.err
+	})
 }
 
 // copyBrand copies brand/ to /brand/ in the output, skipping the generator script.

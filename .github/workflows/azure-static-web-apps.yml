@@ -1,16 +1,9 @@
-name: Azure Static Web Apps CI/CD
+name: Azure Static Web Apps CI/CD (manual rollback only)
 
+# Production is Cloudflare Pages (site.yml, branch main). This workflow is kept only so Azure can be
+# redeployed by hand during the 7-day rollback window. It no longer deploys on push or on a schedule.
 on:
-  push:
-    branches:
-      - dev
-  pull_request:
-    types: [opened, synchronize, reopened, closed]
-    branches:
-      - dev
-  workflow_dispatch: # Allows manual triggering of the workflow from the Actions tab
-  schedule:
-    - cron: "17 6 * * *" # daily rebuild so GitHub tool releases, stars and NXS versions reach the site
+  workflow_dispatch:
 
 jobs:
   build_and_deploy_job:
@@ -18,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     name: Build and Deploy Job
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           submodules: true
 

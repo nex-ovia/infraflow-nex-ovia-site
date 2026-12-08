@@ -19,7 +19,7 @@ text_muted      = "#5a5a72"
 font_display = "DM Serif Display"
 font_body    = "DM Sans"
 font_mono    = "JetBrains Mono"
-font_url     = "https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+font_url     = "/fonts/fonts.css"
 
 scale_xs  = "0.75rem"
 scale_sm  = "0.875rem"

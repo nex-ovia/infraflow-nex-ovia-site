@@ -10,7 +10,8 @@ build    = "cd tools && go test ./...  ·  go build -o ../.nxsite ./nxsite && ..
 infra    = "cd infra && terraform init -backend=false && terraform validate && terraform test   (8 offline tests)"
 active   = "none; open: default branch is main so the daily cron in azure-static-web-apps.yml on dev will not fire until default becomes dev"
 handoff  = "docs/HANDOFF.md: read first when resuming"
-last_commit = "og share previews: per-page 1200x630 share images, og:image:alt, '| Nexovia' titles, em dash copy pass (2026-12-07)"
+last_commit = "security + fonts: inline style hashes (no unsafe-inline), self-hosted fonts (no Google hosts), copyFonts in builder, Azure workflow manual-only, cutover=true staged (2026-12-08)"
+pending_apply = "infra/env/prod.tfvars cutover=true: www.nex-ovia.com still Azure SWA until the infra.yml apply is approved in the GitHub production environment (owner approves, not the agent)"
 
 [rules]
 plan_first      = "write [planned.<name>] + an HTML review page; build only after an explicit 'yes'"
@@ -109,7 +110,7 @@ note   = "design tokens changed: --accent #6c63ff -> #7870ff, --text-muted -> #8
 status = "DONE 2026-11-24: /standard + /principles merged into /nxs/ (~1,040 words); /changelog dropped per owner; old URLs 301 via dist/staticwebapp.config.json (Azure ignores _redirects)"
 
 [planned.prod-branch-main]
-status = "awaiting approval. Nothing changed yet. Live site = Azure SWA, deploys on push to dev (azure-static-web-apps.yml:5-6) and Cloudflare apply runs from dev (manifest context.branch)"
+status = "partial. Done on dev: P2 (azure-static-web-apps.yml manual-only, checkout pinned), P3 (site.yml pushes dev and main; Pages production branch = main). Open: P1 main fast-forward (blocked by global rule: main only advances via dev->main PR or release, so awaiting owner choice), P4, P5"
 goal   = "only main is connected to production; dev stays for previews and integration"
 blocker = "main is 87 commits behind dev (git rev-list origin/main..origin/dev) and still the old NexFlow site (CLAUDE.md). Switching production to main before main = dev would publish the old site"
 chunks = [
@@ -121,7 +122,7 @@ chunks = [
 ]
 
 [planned.site-review]
-status = "findings only, no code changed. Awaiting approval to dispatch worker chunks"
+status = "R3 and R4 done in working tree (style hashes, self-hosted fonts; nxsite build+check clean, 0 style attributes, 0 googleapis/gstatic refs in dist). R1, R2, R5 open"
 scope  = "live site https://www.nex-ovia.com (all 8 routes), built dist, _headers, content/*.toml"
 ui = [
   "UI-OK: no horizontal overflow at 390px or 1280px on 8 routes; 0 console errors; every <img> has alt; checked with playwright-core in Chrome",
@@ -148,7 +149,7 @@ chunks = [
 ]
 
 [planned.site-voice]
-status = "findings only, no copy changed. Checked against amit-voice skill (hard rules, cut-list, patterns) on 2026-12-07"
+status = "W1 partly done (voice rewrites in nxs, standard.toml risk line, principles.toml ai-era body). Open: V-1 principles.toml:22 (unused file), V-2, V-3, V-4, V-5 decision (employer names already removed from /about per owner, 2026-12-08)"
 checked = "index, about, ai, nxs, tools, connect, impact, work-with-me, partials/nav+footer, content/home|standard|principles|tools|impact.toml. Not verified by grep: sentence-case headings, rule of three, synonym cycling (framework/standard/methodology), trailing -ing clauses"
 clean   = "0 hits from the AI vocabulary cut-list (except CSS class 'highlight'), 0 opener/closer phrases, 0 curly quotes, 0 exclamation marks, 0 hashtags in copy"
 findings = [

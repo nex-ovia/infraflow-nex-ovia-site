@@ -20,7 +20,7 @@ func TestInlineScriptHashesSkipsExternalAndData(t *testing.T) {
 }
 
 func TestHeadersFileHasCSP(t *testing.T) {
-	h := HeadersFile([]string{"'sha256-abc'"})
+	h := HeadersFile([]string{"'sha256-abc'"}, []string{"'sha256-def'"})
 	for _, want := range []string{
 		"Content-Security-Policy: default-src 'self'",
 		"script-src 'self' 'sha256-abc' https://static.cloudflareinsights.com",
@@ -32,7 +32,7 @@ func TestHeadersFileHasCSP(t *testing.T) {
 			t.Errorf("missing %q", want)
 		}
 	}
-	csp := CSP(nil)
+	csp := CSP(nil, nil)
 	scriptSrc := strings.Split(strings.Split(csp, "script-src ")[1], ";")[0]
 	if strings.Contains(scriptSrc, "unsafe") {
 		t.Fatalf("script-src must not allow unsafe-*: %s", scriptSrc)

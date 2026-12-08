@@ -13,7 +13,7 @@ subheadline = "Why ownership of what you build matters more than ever, and what 
 id      = "ai-era"
 label   = "The AI Era Problem"
 title   = "Speed without structure is just faster debt."
-body    = "AI tools have made it trivially easy to generate implementations. A working integration, a data pipeline, a web application. Things that once took weeks now take hours. That is genuinely good. The problem is what gets left behind. When AI generates the structure, the organisation, and the dependencies of a solution, the team that commissioned it often cannot explain how it works, cannot change it safely, and cannot move it without rebuilding from scratch. The solution works. The team does not own it."
+body    = "AI tools have made it trivially easy to generate implementations. A working integration, a data pipeline, a web application. Things that once took weeks now take hours. That is good. The problem is what gets left behind. When AI generates the structure, the organisation, and the dependencies of a solution, the team that commissioned it often cannot explain how it works, cannot change it safely, and cannot move it without rebuilding from scratch. The solution works. The team does not own it."
 
 [[principle]]
 id      = "sovereignty"
@@ -31,7 +31,7 @@ body    = "One of the most important things NXS enables is non-developer ownersh
 id      = "developer"
 label   = "Creative Freedom"
 title   = "Structure is not the enemy of creativity."
-body    = "NXS defines the boundaries of a production-grade delivery. What gets built inside those boundaries is entirely up to the people building it. The rules settle questions that should not require creative energy. How to organise the project, how to handle configuration, how to make dependencies visible. Everything else is open. The result is a developer who spends more time on genuinely interesting problems and less time on decisions that the standard has already resolved."
+body    = "NXS defines the boundaries of a production-grade delivery. What gets built inside those boundaries is entirely up to the people building it. The rules settle questions that should not require creative energy. How to organise the project, how to handle configuration, how to make dependencies visible. Everything else is open. Developers spend more time on interesting problems and less on decisions the standard has already resolved."
 
 [[principle]]
 id      = "compounding"

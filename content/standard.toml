@@ -20,7 +20,7 @@ body    = "The Nexovia Standard does not tell you what language to use, what too
 id      = "why"
 label   = "Why It Exists"
 title   = "The risk has shifted."
-body    = "AI tools generate implementations in seconds. Workflow platforms assemble integrations without a line of code. Teams can move faster than ever. The risk is no longer that solutions take too long to build. The risk is that solutions get built and two months later nobody can explain how they work, nobody can extend them, and the business that paid for them is locked into a tool or a person they cannot replace."
+body    = "AI tools generate implementations in seconds. Workflow platforms assemble integrations without a line of code. Teams can move faster than ever. The risk has shifted away from solutions taking too long to build. The risk is that solutions get built and two months later nobody can explain how they work, nobody can extend them, and the business that paid for them is locked into a tool or a person they cannot replace."
 
 [[section]]
 id      = "sovereignty"

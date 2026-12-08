@@ -107,3 +107,59 @@ note   = "design tokens changed: --accent #6c63ff -> #7870ff, --text-muted -> #8
 
 [planned.brand-nxs]
 status = "DONE 2026-11-24: /standard + /principles merged into /nxs/ (~1,040 words); /changelog dropped per owner; old URLs 301 via dist/staticwebapp.config.json (Azure ignores _redirects)"
+
+[planned.prod-branch-main]
+status = "awaiting approval. Nothing changed yet. Live site = Azure SWA, deploys on push to dev (azure-static-web-apps.yml:5-6) and Cloudflare apply runs from dev (manifest context.branch)"
+goal   = "only main is connected to production; dev stays for previews and integration"
+blocker = "main is 87 commits behind dev (git rev-list origin/main..origin/dev) and still the old NexFlow site (CLAUDE.md). Switching production to main before main = dev would publish the old site"
+chunks = [
+  "P1 (needs approval) fast-forward main to dev and push origin main. This publishes to production through Azure SWA once the trigger change lands; it is the only step that changes live content",
+  "P2 azure-static-web-apps.yml: push trigger dev -> main; keep PR preview scope; validate: actionlint + zizmor in CI",
+  "P3 site.yml: keep dev as the Cloudflare Pages preview branch (nexovia-site.pages.dev); production stays off it until C02 cutover",
+  "P4 infra: Terraform apply moves from dev to main, with the production environment approval unchanged (infra.yml). Needs a separate plan review before cutover",
+  "P5 set the GitHub default branch to main (already main) and document in manifest [context].branch",
+]
+
+[planned.site-review]
+status = "findings only, no code changed. Awaiting approval to dispatch worker chunks"
+scope  = "live site https://www.nex-ovia.com (all 8 routes), built dist, _headers, content/*.toml"
+ui = [
+  "UI-OK: no horizontal overflow at 390px or 1280px on 8 routes; 0 console errors; every <img> has alt; checked with playwright-core in Chrome",
+  "UI-1 low: 14 Google Fonts requests across pages are loaded from fonts.googleapis.com (see SEC-2); no visible defect",
+]
+content = [
+  "C-1 low: nxs/index.html:258 sample code uses prod.vendor.com; swap for api.example.com so it reads as a sample, not a real vendor",
+  "C-2 medium (AI-style phrasing): negation-then-correction lines in nxs/index.html:168,201, content/standard.toml:23, content/principles.toml:22 ('is not about X. It is about Y'), and principles.toml:16 'That is genuinely good.' Rewrite as direct claims. Five instances, no other slop terms found (grep of 25 common filler words returned 0)",
+  "C-3 low: content/changelog.toml is not built (builder redirects /changelog to /nxs/) but still says 'Coming soon' and 'NXS CLI v0.1'. Delete or archive so the repo does not carry unshipped claims",
+  "C-4 open (already tracked): '13 years', impact figures and certifications need owner sign-off, see [planned.brand-site] approval_stack A3",
+]
+security = [
+  "SEC-OK: CSP, HSTS, nosniff, frame DENY, Referrer-Policy, Permissions-Policy and COOP set in dist/_headers; target=_blank links all carry noopener; no http:// links to live pages; no email addresses exposed; form-action 'none' (no forms)",
+  "SEC-1 low: CSP style-src has 'unsafe-inline'. Replace with style hashes or move inline <style> into site.css (scripts already hash-pinned)",
+  "SEC-2 low (privacy): Google Fonts is a third-party request on every page. Self-host the two font families under /fonts and drop fonts.googleapis.com and fonts.gstatic.com from CSP",
+  "SEC-3 info: no public contact form and no email, so no spam surface; contact is LinkedIn only (see brand-site A4)",
+]
+chunks = [
+  "R1 C-1 + C-2 (copy): edit 5 sentences; validate: nxsite build + check, grep for 'is not about' returns 0",
+  "R2 C-3: remove content/changelog.toml after confirming no route uses it; validate: nxsite check",
+  "R3 SEC-1: convert inline styles to hashed or external CSS; validate: _headers test in tools/nxsite/headers_test.go",
+  "R4 SEC-2: self-host fonts; validate: Playwright request log shows 0 third-party font hosts",
+  "R5 re-run ui-check (390/1280, console, overflow) and nxsite check after R1-R4",
+]
+
+[planned.site-voice]
+status = "findings only, no copy changed. Checked against amit-voice skill (hard rules, cut-list, patterns) on 2026-12-07"
+checked = "index, about, ai, nxs, tools, connect, impact, work-with-me, partials/nav+footer, content/home|standard|principles|tools|impact.toml. Not verified by grep: sentence-case headings, rule of three, synonym cycling (framework/standard/methodology), trailing -ing clauses"
+clean   = "0 hits from the AI vocabulary cut-list (except CSS class 'highlight'), 0 opener/closer phrases, 0 curly quotes, 0 exclamation marks, 0 hashtags in copy"
+findings = [
+  "V-1 medium, negative parallelism: nxs/index.html:201 'is not about who wrote the code. It is about...', nxs/index.html:324 'true, not just checked off', content/standard.toml:23 'The risk is no longer...', content/principles.toml:22 same pattern, content/principles.toml:16 'That is genuinely good.', content/principles.toml:34 'The result is a developer who...'. Rewrite as the plain claim",
+  "V-2 low, dashes: rendered copy has no em dashes. about/index.html:250-269 uses en dashes in career date ranges ('2013 – 2015'). Ranges are defensible; decide whether to keep. about/index.html:348 uses an en dash in a certification name ('Solutions Architect – Associate'), which should be a plain hyphen or colon",
+  "V-3 low, symbols: '★ Star' buttons (index.html:1008,1015,1022; tools/index.html:181,207,227,249) use U+2605. Not a heading or list item, so the skill's emoji rule does not strictly apply. Keep or drop the glyph",
+  "V-4 low, sales tone: 'Get the playbook' and 'Free playbook + tools on GitHub' (index.html:874,883,920), 'Star on GitHub' CTAs. Borderline; the skill allows plain calls to action",
+  "V-5 DECISION, employer names: about/index.html:250-269 lists Keywords Studios, Helpshift, Synacor, Zimbra and Tetra Information Services. [planned.brand-site] approval_stack A3 says 'employer names intentionally omitted', and [rules] excluded_input says 'nothing from helpshift-solutions'. Owner must decide whether these stay public. Not changed",
+]
+chunks = [
+  "W1 V-1 rewrite of 6 sentences in place, keep meaning; validate: grep 'is not about|not just|is no longer|genuinely' returns 0 in copy",
+  "W2 V-2 and V-3 copy/glyph decision (needs owner), then edit; validate: nxsite check",
+  "W3 V-5 only after owner decision: remove or keep employer names, both about page and any LinkedIn-derived copy",
+]

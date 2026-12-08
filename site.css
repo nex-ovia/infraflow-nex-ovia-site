@@ -62,7 +62,7 @@ body::before {
 .nav-links a:hover { color: var(--text); background: var(--surface-raised); }
 .nav-links .highlight a { color: var(--bg); background: var(--accent); font-weight: 600; }
 .nav-links .highlight a:hover { background: #7d75ff; color: var(--bg); }
-.nav-links .active a { color: var(--accent); }
+.nav-links .active a { color: var(--text); box-shadow: inset 0 -2px 0 var(--accent); }
 .nav-links .highlight.active a { color: var(--bg); }
 .nav-wordmark { display: block; height: 25px; width: auto; }
 
@@ -72,6 +72,24 @@ body::before {
   border-bottom: 1px solid var(--border);
   position: relative;
   overflow: hidden;
+}
+/* Hero with a portrait (about, connect): text on the left, photo in a right column */
+.page-hero:has(.page-hero-photo) { padding-bottom: 7rem; }
+.page-hero:has(.page-hero-photo) .container { min-height: 460px; }
+.page-hero:has(.page-hero-photo) .container > .section-label,
+.page-hero:has(.page-hero-photo) .container > h1,
+.page-hero:has(.page-hero-photo) .container > .page-hero-sub { max-width: 680px; }
+.page-hero-photo {
+  position: absolute; right: 2rem; top: 50%; transform: translateY(-50%);
+  width: 340px; height: 340px; margin: 0;
+  object-fit: cover; border-radius: 50%;
+  border: 2px solid var(--accent);
+}
+@media (max-width: 900px) {
+  .page-hero:has(.page-hero-photo) .container > h1,
+  .page-hero:has(.page-hero-photo) .container > .page-hero-sub { max-width: none; }
+  .page-hero:has(.page-hero-photo) .container { min-height: 0; }
+  .page-hero-photo { position: static; transform: none; width: 160px; height: 160px; margin-top: 2rem; }
 }
 .page-hero-glow {
   position: absolute;
@@ -161,6 +179,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px s
 
 @media (max-width: 720px) {
   #nav .container { flex-wrap: wrap; row-gap: 0.5rem; }
+  .nav-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0.75rem 0.875rem; }
   .nav-links { width: 100%; min-width: 0; gap: 0; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
   .nav-links::-webkit-scrollbar { display: none; }
   .nav-links li { flex-shrink: 0; }

@@ -1,0 +1,212 @@
+# brand-content: humanized copy, built on Amit's real career (LinkedIn profile, 2026-11-12 snapshot) and projects.
+# Voice: first person, plain words, short sentences, concrete moments. No buzzword stacks.
+# Facts allowed: only what is in this file. Client names (from LinkedIn) are deliberately NOT used.
+
+[shared]
+voice = """
+Write like Amit talking to a peer over coffee: first person, plain words, short sentences, one idea per sentence.
+Concrete over abstract (say "mail servers", "SDKs", "game studios", not "solutions" and "synergies").
+Never use: leverage, synergy, cutting-edge, seamless, robust, unlock, empower, journey, delve, game-changer.
+No em-dash asides. Sentence case headings.
+"""
+validate_all = "cd tools && GOTOOLCHAIN=local go test ./... && mkdir -p ../dist && go build -o ../dist/.nxsite ./nxsite && cd .. && dist/.nxsite build -root . -out dist/site && dist/.nxsite check -out dist/site"
+
+[[chunk]]
+id = "C1"
+title = "Home: human hero and proof"
+file = "index.html"
+do = """
+Change only text content (and content/home.toml to match); keep all markup structure, classes and CSS.
+- hero subheadline: "I'm Amit. For 13 years I've made enterprise software work after the demo is over: Linux
+  servers, mail platforms, mobile SDKs, and support stacks for some of the biggest game studios in the world. Today I
+  lead delivery with AI agents, and I wrote NXS so what they build stays understandable and yours."
+- proposition label: "13 years in enterprise delivery · Global implementation manager · Author of NXS"
+- the three audience cards, replace titles/descriptions:
+  1 "If you lead the project" / "You shouldn't need to read code to know what was built, why, and what it depends on.
+     NXS gives you that view, in plain language, at any scale."
+  2 "If you write the code" / "The structural decisions are made upfront, so you spend your time on the interesting
+     parts. And the next developer can pick up your work without calling you."
+  3 "If you run the team" / "One shared way of building means fewer surprises at handover, faster onboarding, and
+     work that gets more valuable over time instead of turning into debt."
+- section heading above those cards (currently "Built for everyone who builds things."): "Who this is for"
+- work strip h2: "Want to talk about AI and delivery?" body: "I do podcasts, interviews, talks and hands-on advisory
+  for teams figuring out how to use AI without losing control of what gets built."
+"""
+validate = "grep -q 'after the demo is over' index.html && grep -q 'If you lead the project' index.html && {validate_all}"
+
+[[chunk]]
+id = "C2"
+title = "About: the real story"
+file = "about/index.html"
+do = """
+Rewrite the page body (keep the head pattern, nav/footer placeholders, page-local CSS approach, no inline styles).
+Sections in order:
+
+1 hero: label "About", h1 "I'm the person who makes it work after the demo.", lead:
+  "I'm Amit Srivastava. I live in Sacramento, California, and I've spent 13 years in the part of software most people
+  never see: getting it running, keeping it running, and making sure the customer actually gets what they paid for."
+
+2 h2 "What people trust me for" as three short statements (cards or a simple list):
+  "Engineers trust me to understand the work." /
+  "Customers trust me to own the outcome." /
+  "Non-technical leaders trust me to make it visible."
+
+3 h2 "How I got here" as a vertical timeline (year range, role and company, one or two plain sentences). Exactly:
+  - "2013 – 2015 · Linux engineer, Tetra Information Services" — "Open-source infrastructure for clients: Zimbra mail,
+    OpenLDAP, MySQL, OpenStack. I led a small support team and sat in on pre-sales calls to design what we'd build."
+  - "2015 – 2018 · Technical support engineer, Zimbra (Synacor)" — "Mail servers at scale. I wrote the daily automation
+    our NOC ran on, handled escalations for high-profile customers, and wrote knowledge-base articles used worldwide."
+  - "2018 – 2019 · Software engineer, Synacor" — "Core infrastructure team. I built and released the product packages
+    for every supported OS and wrote tooling that made the product easier to run."
+  - "2019 – 2021 · Senior technical support engineer, Helpshift" — "I built an engineering practice inside support
+    from scratch, mentored four engineers, and wrote Python tools and sample apps that made iOS and Android SDK
+    integrations much smoother."
+  - "2021 – 2023 · Solutions architect, Helpshift (Keywords Studios)" — "Enterprise delivery for top-tier gaming and
+    consumer tech companies. My team grew recurring revenue by $1M and cut onboarding time by 18%."
+  - "2024 – now · Global implementation manager, Keywords Studios" — "I lead the team that builds in-product solutions:
+    bots, automations, AI intents and integrations with Salesforce, Zendesk, Jira, Slack and generative AI."
+
+4 h2 "Why I wrote NXS", paragraphs:
+  "I kept watching the same failure. Something gets built, the person who built it moves on, and nobody left can
+  explain it, change it or move it."
+  "AI makes that worse. When code is cheap to write, understanding becomes the scarce thing. NXS is four rules that
+  keep any solution understood and owned, whoever or whatever built it."
+  "My foundation is hands-on: Linux, open-source infrastructure, real systems. So the standard is built on how
+  systems actually behave, not on how they look on a slide."
+  link "Read the standard" -> /standard
+
+5 h2 "Results I've led" with the impact grid (keep the existing six figures and labels exactly as they are now).
+
+6 h2 "Frameworks I use" — keep the three existing NXS / LISP / SPARK cards as they are.
+
+7 h2 "Certifications" — keep the existing list.
+
+8 CTA: h2 "Let's talk", body "Podcasts, interviews, talks, advisory, or help adopting the tools.", primary
+  "Work with me" -> /work-with-me, secondary "Connect on LinkedIn" -> https://www.linkedin.com/in/srivastava-ami
+
+Remove the old "What I work with" skills section.
+Timeline must stack cleanly at 390px (no horizontal overflow).
+"""
+validate = "grep -q 'How I got here' about/index.html && grep -q 'Tetra Information Services' about/index.html && ! grep -q 'What I work with' about/index.html && {validate_all}"
+
+[[chunk]]
+id = "C3"
+title = "Work with me + /ai: plainer language, X handle"
+do = """
+work-with-me/index.html (text only, keep structure):
+- hero lead: "If you're working out how to lead with AI without losing control of what gets built, I'd like to hear
+  from you. LinkedIn is the fastest way to reach me."
+- offer bodies:
+  Interviews and podcasts: "What really changes when AI writes most of the code, how to lead technical work you
+    don't write yourself, and what 13 years of enterprise delivery taught me."
+  Talks and workshops: "NXS and the way I run delivery with AI agents, shown live on real repositories."
+  Advisory: "I'll help your team set up AI-assisted delivery with the guardrails that keep it safe: shared context,
+    small reviewable changes, and a human approval before anything ships."
+  Tool adoption: "Try genome or coderev on your own codebase. I'll help you get running and your feedback shapes
+    what comes next."
+- topics list: "Leading AI agents like a team", "Owning what AI builds", "Approval gates for AI-generated code",
+  "From support engineer to delivery leader", "Open standards vs. vendor lock-in"
+- short bio: "Amit Srivastava is a global implementation manager with 13 years in enterprise software delivery, from
+  Linux and mail infrastructure to solutions architecture for top-tier gaming and consumer tech companies. He wrote
+  the Nexovia Standard (NXS), an open standard for keeping AI-built software understood and owned, and builds
+  open-source tools including genome and coderev. He lives in Sacramento, California."
+- in the final CTA add a third secondary link "X (@amit4srivastava)" -> https://x.com/amit4srivastava
+ai/index.html: hero lead becomes "I use AI agents every day, the way I'd lead a team: I decide what gets built,
+  they do the typing, and nothing ships until it passes checks and I've reviewed it. Here's exactly how that works."
+content/site.toml: add "https://x.com/amit4srivastava" to author same_as.
+partials/footer.html: add "X" link -> https://x.com/amit4srivastava after LinkedIn.
+"""
+validate = "grep -q 'amit4srivastava' content/site.toml partials/footer.html work-with-me/index.html && grep -q 'the way I.d lead a team' ai/index.html && {validate_all}"
+
+[[chunk]]
+id = "L1"
+title = "Home footer styles"
+do = """
+index.html does not load /site.css, so the shared footer (injected at <div id="footer-placeholder">) renders unstyled:
+a bulleted list of blue links. Copy the footer rules from site.css into index.html's <style> block, adapted only if
+a CSS variable name differs there (check index.html's :root): `footer`, `.footer-inner`, `.footer-logo`,
+`.footer-logo span`, `.footer-links`, `.footer-links a`, `.footer-links a:hover`, `.footer-copy`, and the mobile rule
+for `.footer-links` from site.css's @media block. Wrap the footer content width like the other sections (if the
+shared footer markup uses .container, make sure index.html's .container rule applies). Change nothing else.
+"""
+validate = "grep -q 'footer-links' index.html && {validate_all}"
+
+[[chunk]]
+id = "L2"
+title = "Landing page that sells the value"
+do = """
+Rewrite index.html's content top to bottom using the EXISTING section styles and card classes (hero, proposition,
+the audience card grid, rules-section, tools strip, sovereignty-section, graph-section, work-strip). No inline styles,
+no new external assets. Update content/home.toml to mirror the text. Sections in order:
+
+1 HERO (keep markup/classes)
+  badge (the small pill above the headline): "Free playbook + open-source tools"
+  headline line 1: "Use AI to ship faster."  headline line 2 (the accented line): "Keep control of what it builds."
+  subheadline: "AI can write most of your code now. The hard part is still understanding it, changing it safely and
+  owning it a year from now. Here you'll find the exact playbook, free tools and open standard I use to do that,
+  from 13 years of making enterprise software work after the demo."
+  primary CTA "Get the playbook" -> /ai ; secondary CTA "Try the free tools" -> /tools
+
+2 PROPOSITION strip (the line under the hero + its pills)
+  label: "Amit Srivastava · Global implementation manager · Author of NXS"
+  pills: "13 years in enterprise delivery", "$1M+ ARR from automation", "100% open source", "Built with AI, reviewed by a human"
+
+3 WHAT YOU GET (reuse the audience section markup: label, h2, 4 cards; make the grid 2x2 on desktop, 1 column on
+  mobile). label "What's here for you"; h2 "Take what you need. It's all free."
+  Each card: title, body, and a text link at the bottom.
+  a "A playbook you can copy today" / "Plan, chunk, dispatch, validate, approve. The five-step way I lead delivery
+    with AI agents, with the guardrails that stop bad code from shipping." / "Read the playbook" -> /ai
+  b "Tools that save you hours" / "genome turns any project into a map your whole team can read. coderev scans and
+    AI-reviews your code in one command. Both free and open source." / "See the tools" -> /tools
+  c "A standard your team can adopt" / "NXS is four rules that keep any solution, human- or AI-built, understood,
+    changeable and portable. Use it as a review checklist tomorrow." / "Read the standard" -> /standard
+  d "Lessons from the field" / "Short, honest posts on what works and what breaks when AI writes the code, from
+    someone who's been on the hook for delivery for 13 years." / "Read the blog" -> /blog
+
+4 THE PROBLEM (reuse the sovereignty-section layout: quote on one side, text on the other), placed right after
+  WHAT YOU GET. label "Why this matters"; quote "AI made code cheap. Understanding is now the expensive part.";
+  body "Most teams hit the same wall: the person who built it moved on, the AI-generated module nobody can explain,
+  the small change that breaks three other things. NXS and the tools here exist to stop that before it starts.";
+  CTA "See the four rules" -> /standard
+
+5 RULES section: keep as is (label "The four rules"), but h2 becomes "Four rules. Every project. No exceptions."
+
+6 TOOLS strip: keep; h2 "Free tools, built in the open"; card lines:
+  genome "See any system without reading its code.", coderev "Static checks first, AI review second, one command.",
+  NXS "The standard behind everything here."; keep the "★ Star" links and "All tools" link.
+
+7 PROOF (graph-section): label "Proof, not promises"; h2 "This site was built the way I teach."; body "Every page
+  here was planned, built by AI agents in small checked steps, and approved by me before it went live. The graph
+  below is generated from the project's own manifest. Click any node to see what it does." Keep the visualiser.
+
+8 WORK strip: label "Work with me"; h2 "Bring this to your team or your audience."; body "Podcasts, interviews,
+  talks and hands-on advisory for teams using AI without losing control."; primary "Work with me" -> /work-with-me;
+  secondary "About Amit" -> /about
+
+Remove the old "Who this is for" audience copy (replaced by WHAT YOU GET).
+<title>: "Use AI to ship faster, keep control | Amit Srivastava · nex-ovia"
+meta description: "Free playbook, open-source tools and the NXS standard for using AI to ship faster without losing
+control of what it builds. From 13 years of enterprise delivery."
+Must not overflow at 390px.
+"""
+validate = "grep -q 'Keep control of what it builds' index.html && grep -q 'Take what you need' index.html && grep -q 'This site was built the way I teach' index.html && ! grep -q 'Who this is for' index.html && {validate_all}"
+
+[[chunk]]
+id = "K1"
+title = "Put the loop + waypoint logo on the site"
+do = """
+Assets already exist in brand/ (do not edit them). Make these changes only:
+1. favicon.svg: replace its content with the exact contents of brand/nex-ovia-app-icon.svg.
+2. partials/nav.html: inside the .nav-logo link, replace the visible text (the <span class="nav-word">…</span>) with
+   <img src="/brand/nex-ovia-wordmark.svg" alt="nexovia" width="100" height="25" class="nav-wordmark">. Keep the
+   link's href and class.
+3. partials/footer.html: replace the footer logo text with
+   <img src="/brand/nex-ovia-wordmark.svg" alt="nexovia" width="88" height="22" class="footer-wordmark">, keeping
+   any wrapping link/element.
+4. site.css AND index.html's <style> (index.html does not load site.css): add
+   .nav-wordmark { display:block; height:25px; width:auto; }  .footer-wordmark { display:block; height:22px; width:auto; }
+   and remove now-unused .nav-word rules if present.
+5. tools/nxsite: confirm brand/ is copied to the output (copyBrand) so /brand/*.svg resolve; update build_test.go only
+   if a test asserts the old nav text.
+"""
+validate = "grep -q 'nex-ovia-wordmark.svg' partials/nav.html partials/footer.html && grep -q 'nav-wordmark' site.css index.html && cmp -s favicon.svg brand/nex-ovia-app-icon.svg && {validate_all} && test -f dist/site/brand/nex-ovia-wordmark.svg"

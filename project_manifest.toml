@@ -1,0 +1,166 @@
+# nex-ovia.com: project manifest. Always-loaded context is [context] + [rules] only.
+# Everything else is pulled on demand through [pull]: load a key only when the task needs it.
+
+[context]
+purpose  = "PERSONAL BRAND, not a business: public, dated, verifiable record of Amit's work (trust over revenue). Identity: implementation leader & technical strategist; never 'project manager'; never offer services/advisory/paid work. Spec: docs/plans/brand-trust.chunks.toml; playbook docs/social/playbook.md"
+what     = "nex-ovia.com brand hub: static site (hand-written HTML pages + content/*.toml) built by a Go tool, moving from Azure Static Web Apps to Cloudflare Pages via Terraform"
+branch   = "dev: the working and deploy branch (Azure SWA deploys dev today; Cloudflare apply runs from dev)"
+live     = "www.nex-ovia.com = Azure SWA (azure-static-web-apps.yml) behind Cloudflare DNS (proxied) until cutover (chunk C02)"
+build    = "cd tools && go test ./...  ·  go build -o ../.nxsite ./nxsite && ../.nxsite build -root .. -out ../dist && ../.nxsite check -out ../dist"
+infra    = "cd infra && terraform init -backend=false && terraform validate && terraform test   (8 offline tests)"
+active   = "none; open: default branch is main so the daily cron in azure-static-web-apps.yml on dev will not fire until default becomes dev"
+handoff  = "docs/HANDOFF.md: read first when resuming"
+last_commit = "security + fonts: inline style hashes (no unsafe-inline), self-hosted fonts (no Google hosts), copyFonts in builder, Azure workflow manual-only, cutover=true staged (2026-12-08)"
+pending_apply = "infra/env/prod.tfvars cutover=true: www.nex-ovia.com still Azure SWA until the infra.yml apply is approved in the GitHub production environment (owner approves, not the agent)"
+
+[rules]
+plan_first      = "write [planned.<name>] + an HTML review page; build only after an explicit 'yes'"
+chunks          = "one function per chunk; tests ship in the same chunk; each chunk has a validate gate"
+language        = "tools are written in Go (tools/ module, Go 1.24, deps pinned ≥ 2 weeks old)"
+shell_output    = "redirect to .tmp/<cmd>.log; read back one summary line"
+commits         = "no Co-Authored-By, no 'Generated with' lines; commit on dev; never push feature branches"
+free_tiers      = "free tiers only: Cloudflare (Pages, DNS, WAF managed, Web Analytics), GitHub Actions, Azure Blob (state, cents), social developer APIs"
+secrets         = "never paste secrets in chat or files; GitHub secrets via hidden prompts (gh secret set); Azure via OIDC (no secret)"
+security        = "actions pinned by SHA; least-privilege permissions; planguard blocks deletes of DNS/Pages; gitleaks + actionlint + zizmor in CI"
+excluded_input  = "nothing from helpshift-solutions"
+context_hygiene = "use [pull] pointers and grep before reading whole files"
+
+[pull]
+handoff        = "docs/HANDOFF.md"
+plan_chunks    = "docs/plans/nexovia-site.chunks.toml: read only the chunk ids being executed"
+setup_guide    = "docs/setup.md (Cloudflare token, environments, cutover) · docs/social.md (LinkedIn/X/Instagram)"
+terraform      = "infra/*.tf + infra/README.md; tests infra/tests/stack.tftest.hcl; CI scripts infra/scripts/{plan.sh,cf-env.sh}"
+state_backend  = "Azure Blob (azurerm, OIDC): infra/backend.tf, scripts/azure-state.sh"
+site_builder   = "tools/nxsite (load, layout, head/JSON-LD, feeds, blog, headers/CSP, card, check)"
+social         = "tools/nxsocial (drafts, LinkedIn/X/Instagram publishers) + .github/workflows/social.yml"
+shared_model   = "tools/content/post.go (blog post front matter, shared by nxsite + nxsocial)"
+workflows      = ".github/workflows/{infra,site,security,social}.yml; legacy azure-static-web-apps.yml (delete at C04)"
+coderev_plans  = "github.com/srivastava-ami/coderev dev: docs/plans/coderev-80-20.{html,chunks.toml}; manifest copy: docs/handoff/coderev.project_manifest.toml"
+plan_pages     = "https://claude.ai/artifact/WDCq4KxoNxVF1hyuDfP8cr (site) · https://claude.ai/artifact/STwoYfQ3nnPtY1JnT7rN8G (coderev)"
+seo_audit      = "2026-11-23 baseline: no sitemap, no canonical, og:url apex/www mismatch, no og:image/JSON-LD, JS-injected nav, no blog/RSS, Cloudflare robots.txt blocking AI bots. All fixed in the nxsite build (live after cutover)"
+
+[planned.nexovia-site]
+status    = "in-progress. Done + CI green: I01–I09, S01–S08, P01–P03, X01–X05. User done: CF_ACCOUNT_ID var, CLOUDFLARE_API_TOKEN secret, environments. Next: U3 Azure state (scripts/azure-state.sh) → first plan/apply → C01–C04"
+repo      = "nex-ovia/infraflow-nex-ovia-site"
+decisions = [
+  "free tiers only; Terraform state in Azure Blob via GitHub OIDC (R2 dropped: needs a card)",
+  "host: Cloudflare Pages (direct upload via wrangler 4.159.0 in CI); Azure SWA kept 7 days after cutover for rollback",
+  "pipeline: PR = checks + guarded plan + preview; dev push = plan → apply after 'production' approval",
+  "Cloudflare needs only CF_ACCOUNT_ID (var) + CLOUDFLARE_API_TOKEN (secret); zone ID derived at runtime",
+  "AI crawlers: allow search, assistant and training bots (ai_crawlers = allow_all)",
+  "blog at www.nex-ovia.com/blog; social = LinkedIn, X, Instagram: drafts always, auto opt-in per post",
+]
+next = [
+  "U3  user: LOCATION=eastus bash scripts/azure-state.sh, then re-run latest infra run",
+  "C00 review first terraform plan (expect creates only; planguard must pass) → user approves apply",
+  "C01 site workflow deploys dist → verify https://nexovia-site.pages.dev (Playwright 390/1280, headers, robots, sitemap, feed, links)",
+  "C02 cutover: cutover = true in infra/env/prod.tfvars → plan (only www[0] replace allowed; apex is always managed) → approve",
+  "C03 Search Console + Bing verification TXT via Terraform; user submits sitemap",
+  "C04 after 7 clean days: delete Azure SWA resource + azure-static-web-apps.yml",
+  "W05 add coderev card to tools/index.html + content/site.toml [[tool]] (already in JSON-LD)",
+]
+
+[planned.apex-always-on]
+status   = "A1–A3 done (Haiku via agent-dispatcher, validated: terraform test 8/8, go test cfimport); committing to dev; next A4 plan → user approval → verify apex 301"
+why      = "bare nex-ovia.com had no DNS record (apex gated on cutover) so the live apex->www 301 rule (infra/rules.tf) never fired; apex must redirect to www before and after cutover, and all metadata URLs (canonical/og/sitemap = https://www.nex-ovia.com) must resolve"
+done_pre = "U3 azure-state.sh run (az 2.86 lacks --default-to-oauth-authentication: flag dropped); token perms fixed; first apply ran (1 import, 22 add, 0 destroy); production env now requires srivastava-ami approval (it had none)"
+chunks = [
+  "A1 infra/dns.tf: drop count on cloudflare_dns_record.apex (always proxied AAAA 100::); infra/tests/stack.tftest.hcl: pre-cutover asserts apex exists+proxied, www unmanaged; cutover asserts apex.proxied. validate: terraform test",
+  "A2 tools/cfimport/main.go dnsTarget: adopt apex A/AAAA/CNAME regardless of cutover as cloudflare_dns_record.apex; main_test.go updated. validate: go test ./cfimport/",
+  "A3 infra/scripts/plan.sh: replace allow-list = www[0] only. validate: grep",
+  "A4 (Claude) push to dev, review plan (expect 1 add: apex), user approves; verify apex 301 for /, /robots.txt, /sitemap.xml, /feed.xml, /llms.txt, query string preserved",
+]
+
+[planned.brand-site]
+status  = "LIVE 2026-11-24: apex 301 -> www (infra run 45347846078 applied), humanized copy from LinkedIn career (docs/plans/brand-content.chunks.toml), logo removed at owner request; logo options on canvas https://claude.ai/artifact/Fs6FLbGmzXPFem29RZdLt9 awaiting a pick; social playbook docs/social/playbook.md"
+goal    = "personal brand hub: Amit Srivastava + NXS + AI-driven leadership; showcase how he uses AI; drive GitHub stars on open-source tools; inbound for interviews, speaking, advisory and tool adoption. Sponsor removed entirely."
+facts   = "only from user-authored public sources: github.com/srivastava-ami profile README + srivastava-ami.github.io/resume.toml + repo READMEs"
+spec    = "docs/plans/brand-site.chunks.toml"
+workers = "agent-dispatcher, Claude Haiku"
+done    = ["B1 sponsor removed", "B1b /sponser+/sponsor 301 -> /work-with-me (Cloudflare rule + Pages _redirects)", "B2 /about", "B3 /ai", "B4 /work-with-me", "B5 /tools (genome, coderev, NXS, pr-watch, site; star CTAs)", "B6 home repositioned", "B7 nav/footer + LinkedIn sameAs", "B8 draft post content/blog/how-i-lead-delivery-with-ai-agents.md (draft = true)", "B10/B10b mobile nav (was hidden <720px)", "B11 home shared footer", "B12 favicon"]
+review  = "https://claude.ai/artifact/MiMQr7nJGPHWq4yk1Hof9H (approval stack + screenshots)"
+approval_stack = [
+  "A3 sign off on publishing: 13 years, Sacramento, impact numbers ($1M+, 40/35/30/18/95%), certifications (from your public resume.toml); employer names intentionally omitted",
+  "A4 contact: site uses LinkedIn only. Choose: keep, add a public email (which?), or add a booking link (Cal.com free)",
+  "A10 upload brand/avatar-1080.png and the LinkedIn/X/YouTube banners to your profiles (logo = loop + waypoint, chosen 2026-11-24; source docs/brand/)",
+  "A5 headshot: none on the site; add a photo for /about + /work-with-me (biggest trust gap for media inbound)",
+  "A6 publish the blog draft: set draft = false (LinkedIn + X social drafts generated)",
+  "A7 GitHub discoverability (outward, needs OK): descriptions/topics/homepage on coderev, pr-watch, agent-config; pin NXS, genome, coderev; update nex-ovia/.github profile README (still advertises unshipped CLI/Visualiser)",
+  "A8 DNSSEC: add the DS record at your registrar (plan shows perpetual in-place update until then)",
+  "A9 optional: commit darwin_arm64 hashes to infra/.terraform.lock.hcl so terraform runs locally",
+]
+
+[planned.nexovia-coderev-page]
+status = "not started (after nexovia-site cutover)"
+goal   = "coderev product page at coderev.nex-ovia.com via nex-ovia/pages-template; credit Open Code Review (Alibaba, Apache-2.0) as optional engine; no logo/benchmark reuse"
+open   = "repo stays srivastava-ami/coderev (CNAME → srivastava-ami.github.io) or moves to nex-ovia/coderev (→ nex-ovia.github.io)?"
+
+[planned.brand-fix]
+status   = "DONE 2026-11-24: all chunks merged to dev; live build verified (3 tools via topic, NXS v2.0/v0.1.0 from tags)"
+spec     = "docs/plans/brand-fix.chunks.toml"
+source   = "reports/Nexovia website independent review.md (P0) + owner: tools beta not site; NXS a living framework; versions/stars/licenses from GitHub"
+mechanism = "repos with GitHub topic 'nex-ovia-tool' (owners srivastava-ami, nex-ovia) render on /tools at build; NXS versions = annotated tags of nex-ovia/NXS; site rebuilds daily (cron) so GitHub changes reach the site"
+waves    = "A: G1 H1 H2 H3 H4 H5 · B: G2 B1 · C: G3"
+
+[planned.brand-a11y]
+status = "DONE 2026-11-24: axe-core wcag2a/aa = 0 violations on all 9 pages (reduced motion); spec docs/plans/brand-a11y.chunks.toml"
+note   = "design tokens changed: --accent #6c63ff -> #7870ff, --text-muted -> #8585a0, .btn-primary bg #5b52f0. Profile READMEs (srivastava-ami, nex-ovia/.github) rewritten same day."
+
+[planned.brand-nxs]
+status = "DONE 2026-11-24: /standard + /principles merged into /nxs/ (~1,040 words); /changelog dropped per owner; old URLs 301 via dist/staticwebapp.config.json (Azure ignores _redirects)"
+
+[planned.prod-branch-main]
+status = "partial. Done on dev: P2 (azure-static-web-apps.yml manual-only, checkout pinned), P3 (site.yml pushes dev and main; Pages production branch = main). Open: P1 main fast-forward (blocked by global rule: main only advances via dev->main PR or release, so awaiting owner choice), P4, P5"
+goal   = "only main is connected to production; dev stays for previews and integration"
+blocker = "main is 87 commits behind dev (git rev-list origin/main..origin/dev) and still the old NexFlow site (CLAUDE.md). Switching production to main before main = dev would publish the old site"
+chunks = [
+  "P1 (needs approval) fast-forward main to dev and push origin main. This publishes to production through Azure SWA once the trigger change lands; it is the only step that changes live content",
+  "P2 azure-static-web-apps.yml: push trigger dev -> main; keep PR preview scope; validate: actionlint + zizmor in CI",
+  "P3 site.yml: keep dev as the Cloudflare Pages preview branch (nexovia-site.pages.dev); production stays off it until C02 cutover",
+  "P4 infra: Terraform apply moves from dev to main, with the production environment approval unchanged (infra.yml). Needs a separate plan review before cutover",
+  "P5 set the GitHub default branch to main (already main) and document in manifest [context].branch",
+]
+
+[planned.site-review]
+status = "R3 and R4 done in working tree (style hashes, self-hosted fonts; nxsite build+check clean, 0 style attributes, 0 googleapis/gstatic refs in dist). R1, R2, R5 open"
+scope  = "live site https://www.nex-ovia.com (all 8 routes), built dist, _headers, content/*.toml"
+ui = [
+  "UI-OK: no horizontal overflow at 390px or 1280px on 8 routes; 0 console errors; every <img> has alt; checked with playwright-core in Chrome",
+  "UI-1 low: 14 Google Fonts requests across pages are loaded from fonts.googleapis.com (see SEC-2); no visible defect",
+]
+content = [
+  "C-1 low: nxs/index.html:258 sample code uses prod.vendor.com; swap for api.example.com so it reads as a sample, not a real vendor",
+  "C-2 medium (AI-style phrasing): negation-then-correction lines in nxs/index.html:168,201, content/standard.toml:23, content/principles.toml:22 ('is not about X. It is about Y'), and principles.toml:16 'That is genuinely good.' Rewrite as direct claims. Five instances, no other slop terms found (grep of 25 common filler words returned 0)",
+  "C-3 low: content/changelog.toml is not built (builder redirects /changelog to /nxs/) but still says 'Coming soon' and 'NXS CLI v0.1'. Delete or archive so the repo does not carry unshipped claims",
+  "C-4 open (already tracked): '13 years', impact figures and certifications need owner sign-off, see [planned.brand-site] approval_stack A3",
+]
+security = [
+  "SEC-OK: CSP, HSTS, nosniff, frame DENY, Referrer-Policy, Permissions-Policy and COOP set in dist/_headers; target=_blank links all carry noopener; no http:// links to live pages; no email addresses exposed; form-action 'none' (no forms)",
+  "SEC-1 low: CSP style-src has 'unsafe-inline'. Replace with style hashes or move inline <style> into site.css (scripts already hash-pinned)",
+  "SEC-2 low (privacy): Google Fonts is a third-party request on every page. Self-host the two font families under /fonts and drop fonts.googleapis.com and fonts.gstatic.com from CSP",
+  "SEC-3 info: no public contact form and no email, so no spam surface; contact is LinkedIn only (see brand-site A4)",
+]
+chunks = [
+  "R1 C-1 + C-2 (copy): edit 5 sentences; validate: nxsite build + check, grep for 'is not about' returns 0",
+  "R2 C-3: remove content/changelog.toml after confirming no route uses it; validate: nxsite check",
+  "R3 SEC-1: convert inline styles to hashed or external CSS; validate: _headers test in tools/nxsite/headers_test.go",
+  "R4 SEC-2: self-host fonts; validate: Playwright request log shows 0 third-party font hosts",
+  "R5 re-run ui-check (390/1280, console, overflow) and nxsite check after R1-R4",
+]
+
+[planned.site-voice]
+status = "W1 partly done (voice rewrites in nxs, standard.toml risk line, principles.toml ai-era body). Open: V-1 principles.toml:22 (unused file), V-2, V-3, V-4, V-5 decision (employer names already removed from /about per owner, 2026-12-08)"
+checked = "index, about, ai, nxs, tools, connect, impact, work-with-me, partials/nav+footer, content/home|standard|principles|tools|impact.toml. Not verified by grep: sentence-case headings, rule of three, synonym cycling (framework/standard/methodology), trailing -ing clauses"
+clean   = "0 hits from the AI vocabulary cut-list (except CSS class 'highlight'), 0 opener/closer phrases, 0 curly quotes, 0 exclamation marks, 0 hashtags in copy"
+findings = [
+  "V-1 medium, negative parallelism: nxs/index.html:201 'is not about who wrote the code. It is about...', nxs/index.html:324 'true, not just checked off', content/standard.toml:23 'The risk is no longer...', content/principles.toml:22 same pattern, content/principles.toml:16 'That is genuinely good.', content/principles.toml:34 'The result is a developer who...'. Rewrite as the plain claim",
+  "V-2 low, dashes: rendered copy has no em dashes. about/index.html:250-269 uses en dashes in career date ranges ('2013 – 2015'). Ranges are defensible; decide whether to keep. about/index.html:348 uses an en dash in a certification name ('Solutions Architect – Associate'), which should be a plain hyphen or colon",
+  "V-3 low, symbols: '★ Star' buttons (index.html:1008,1015,1022; tools/index.html:181,207,227,249) use U+2605. Not a heading or list item, so the skill's emoji rule does not strictly apply. Keep or drop the glyph",
+  "V-4 low, sales tone: 'Get the playbook' and 'Free playbook + tools on GitHub' (index.html:874,883,920), 'Star on GitHub' CTAs. Borderline; the skill allows plain calls to action",
+  "V-5 DECISION, employer names: about/index.html:250-269 lists Keywords Studios, Helpshift, Synacor, Zimbra and Tetra Information Services. [planned.brand-site] approval_stack A3 says 'employer names intentionally omitted', and [rules] excluded_input says 'nothing from helpshift-solutions'. Owner must decide whether these stay public. Not changed",
+]
+chunks = [
+  "W1 V-1 rewrite of 6 sentences in place, keep meaning; validate: grep 'is not about|not just|is no longer|genuinely' returns 0 in copy",
+  "W2 V-2 and V-3 copy/glyph decision (needs owner), then edit; validate: nxsite check",
+  "W3 V-5 only after owner decision: remove or keep employer names, both about page and any LinkedIn-derived copy",
+]

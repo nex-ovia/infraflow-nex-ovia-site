@@ -1,0 +1,123 @@
+[page]
+id          = "home"
+title       = "Use AI to ship faster, keep control | Amit Srivastava · nex-ovia"
+route       = "/"
+description = "Free playbook, tools and the NXS framework for using AI to ship faster without losing control of what it builds. From 13 years of enterprise delivery."
+
+[hero]
+badge       = "Free playbook + tools on GitHub"
+headline    = "Use AI to ship faster."
+headline_2  = "Keep control of what it builds."
+subheadline = "AI can write most of your code now. The hard part is still understanding it, changing it safely and owning it a year from now. Here you'll find the exact playbook, free tools and open standard I use to do that, from 13 years of making enterprise software work after the demo."
+cta_primary_label   = "Get the playbook"
+cta_primary_href    = "/ai"
+cta_secondary_label = "Try the free tools"
+cta_secondary_href  = "/tools"
+
+[proposition]
+label = "Amit Srivastava · Implementation leader and technical strategist · Author of NXS"
+tags  = ["13 years in enterprise delivery", "$1M+ ARR from automation", "Free to use", "Built with AI, reviewed by a human"]
+
+[what_you_get]
+label = "What's here for you"
+title = "Take what you need. It's all free."
+
+[[what_you_get.card]]
+id          = "playbook"
+title       = "A playbook you can copy today"
+body        = "Plan, chunk, dispatch, validate, approve. The five-step way I lead delivery with AI agents, with the guardrails that stop bad code from shipping."
+link_label  = "Read the playbook"
+link_href   = "/ai"
+
+[[what_you_get.card]]
+id          = "tools"
+title       = "Tools that save you hours"
+body        = "genome turns any project into a map your whole team can read. coderev scans and AI-reviews your code in one command. Both free to use, with source on GitHub."
+link_label  = "See the tools"
+link_href   = "/tools"
+
+[[what_you_get.card]]
+id          = "standard"
+title       = "A standard your team can adopt"
+body        = "NXS is four rules that keep any solution, human- or AI-built, understood, changeable and portable. Use it as a review checklist tomorrow."
+link_label  = "Read the standard"
+link_href   = "/nxs"
+
+[[what_you_get.card]]
+id          = "blog"
+title       = "Lessons from the field"
+body        = "Short, honest posts on what works and what breaks when AI writes the code, from someone who's been on the hook for delivery for 13 years."
+link_label  = "Read the blog"
+link_href   = "/blog"
+
+[problem]
+label     = "Why this matters"
+quote     = "AI made code cheap. Understanding is now the expensive part."
+body      = "Most teams hit the same wall: the person who built it moved on, the AI-generated module nobody can explain, the small change that breaks three other things. NXS and the tools here exist to stop that before it starts."
+cta_label = "See the four rules"
+cta_href  = "/nxs"
+
+[rules_preview]
+label   = "The Four Rules"
+title   = "Four rules. Every project. No exceptions."
+intro   = "Every NXS solution follows four rules. Each one exists because it directly protects delivery sovereignty: the principle that what you build belongs to you, not to the tool that built it."
+cta_label = "Read the full standard →"
+cta_href  = "/nxs"
+
+[[rules_preview.rule]]
+number  = "01"
+title   = "Logic separate from tools"
+summary = "The business rules live somewhere identifiable and independent. If the vendor changes, the logic does not."
+
+[[rules_preview.rule]]
+number  = "02"
+title   = "Configuration externalised"
+summary = "Nothing environment-specific lives inside the solution. It runs identically everywhere: local, staging, production."
+
+[[rules_preview.rule]]
+number  = "03"
+title   = "Dependencies visible"
+summary = "Every external connection is named and documented. No hidden surface area. No surprises during a handover."
+
+[[rules_preview.rule]]
+number  = "04"
+title   = "Runs anywhere, for anyone"
+summary = "No tribal knowledge required. No original builder needed. Anyone can run it from what is written down."
+
+[tools_strip]
+label      = "Tools"
+title      = "Free tools, built in the open"
+all_label  = "All tools →"
+all_href   = "/tools"
+star_label = "★ Star"
+
+[[tools_strip.tool]]
+name        = "genome"
+href        = "https://github.com/nex-ovia/genome"
+description = "See any system without reading its code."
+
+[[tools_strip.tool]]
+name        = "coderev"
+href        = "https://github.com/srivastava-ami/coderev"
+description = "Static checks first, AI review second, one command."
+
+[[tools_strip.tool]]
+name        = "NXS"
+href        = "https://github.com/nex-ovia/NXS"
+description = "The standard behind everything here."
+
+[proof]
+label = "Proof, not promises"
+title = "This site was built the way I teach."
+body  = "Every page here was planned, built by AI agents in small checked steps, and approved by me before it went live. The graph below is generated from the project's own manifest. Click any node to see what it does."
+
+[work_strip]
+label           = "Follow the work"
+title           = "Follow the work as it happens."
+body            = "I publish what I build and learn: releases, lessons, and the occasional failure. Follow along where you already are."
+primary_label   = "Follow on LinkedIn"
+primary_href    = "https://www.linkedin.com/in/srivastava-ami"
+secondary_label = "Follow on X"
+secondary_href  = "https://x.com/amit4srivastava"
+tertiary_label  = "See the record"
+tertiary_href   = "/impact"

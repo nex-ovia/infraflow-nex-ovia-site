@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Amit Srivastava | Nexovia</title>
+  <meta name="description" content="Amit Srivastava: implementation leader and technical strategist, author of the Nexovia Standard (NXS), building AI-driven delivery systems and free tools.">
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="stylesheet" href="/site.css">
+  <style>
+    .about-prose {
+      max-width: 720px;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .about-prose p {
+      color: var(--text-2);
+      font-size: 1rem;
+      line-height: 1.8;
+      font-weight: 300;
+    }
+
+    .about-h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 1.25rem;
+    }
+
+    .about-note {
+      color: var(--text-2);
+      font-weight: 300;
+      margin-bottom: 2.5rem;
+    }
+
+    .about-block {
+      margin-bottom: 5rem;
+    }
+
+    .about-grid {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .about-grid--3 { grid-template-columns: repeat(3, 1fr); }
+
+    .about-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem 2rem;
+      transition: border-color 0.3s, transform 0.3s var(--ease);
+    }
+
+    .about-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(0, 212, 170, 0.5);
+    }
+
+    .about-stat-number {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      letter-spacing: -0.03em;
+      color: var(--accent-2);
+      line-height: 1;
+      margin-bottom: 0.75rem;
+    }
+
+    .about-stat-label {
+      color: var(--text-2);
+      font-size: 0.9375rem;
+      font-weight: 300;
+      line-height: 1.6;
+    }
+
+    .about-card-name {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.25rem;
+    }
+
+    .about-card-sub {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .about-card-body {
+      color: var(--text-2);
+      font-size: 0.9375rem;
+      line-height: 1.7;
+      font-weight: 300;
+      margin-bottom: 1rem;
+    }
+
+    .about-card-link {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      color: var(--accent-2);
+      text-decoration: none;
+    }
+
+    .about-card-link:hover { text-decoration: underline; }
+
+    .about-trust-title {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      letter-spacing: -0.01em;
+      line-height: 1.35;
+    }
+
+    .about-timeline {
+      list-style: none;
+      max-width: 720px;
+      border-left: 1px solid var(--border);
+      padding-left: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2.25rem;
+    }
+
+    .about-step {
+      position: relative;
+      overflow-wrap: anywhere;
+    }
+
+    .about-step::before {
+      content: "";
+      position: absolute;
+      left: calc(-1.75rem - 5px);
+      top: 0.5rem;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .about-step-title {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      letter-spacing: -0.01em;
+      line-height: 1.35;
+      margin-bottom: 0.4rem;
+    }
+
+    .about-step-body {
+      color: var(--text-2);
+      font-size: 0.9375rem;
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    .about-certs {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      max-width: 720px;
+    }
+
+    .about-certs li {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.5rem;
+      color: var(--text);
+      font-size: 0.9375rem;
+      font-weight: 400;
+    }
+
+    .about-cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .about-grid--2 { grid-template-columns: repeat(2, 1fr); }
+
+    @media (max-width: 720px) {
+      .about-grid--3, .about-grid--2 { grid-template-columns: 1fr; }
+      .about-block { margin-bottom: 3.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div id="nav-placeholder"></div>
+
+  <div class="page-hero">
+    <div class="page-hero-glow"></div>
+    <div class="container">
+      <p class="section-label animate-hero">About</p>
+      <h1 class="animate-hero delay-1">I'm the person who makes it work after the demo.</h1>
+      <p class="page-hero-sub animate-hero delay-2">I'm Amit Srivastava, an implementation leader and technical strategist in Sacramento, California. I've spent 13 years in the part of software most people never see: getting it running, keeping it running, and making sure the people who paid for it actually get what they needed.</p>
+      <img class="page-hero-photo animate-hero delay-2" src="/brand/headshot-800.jpg" alt="Amit Srivastava, implementation leader" width="800" height="800">
+    </div>
+  </div>
+
+  <section>
+    <div class="container">
+
+      <div class="about-block">
+        <h2 class="about-h2 reveal">What people trust me for</h2>
+        <div class="about-grid about-grid--3">
+          <div class="about-card reveal">
+            <p class="about-trust-title">Engineers trust me to understand the work.</p>
+          </div>
+          <div class="about-card reveal">
+            <p class="about-trust-title">Customers trust me to own the outcome.</p>
+          </div>
+          <div class="about-card reveal">
+            <p class="about-trust-title">Non-technical leaders trust me to make it visible.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-block">
+        <h2 class="about-h2 reveal">What I do</h2>
+        <div class="about-grid about-grid--2">
+          <div class="about-card reveal">
+            <h3 class="about-card-name">Set the implementation strategy</h3>
+            <p class="about-card-body">I decide how a solution gets delivered: the phases, the risks, the trade-offs between business goals and technical reality, and how we'll know it worked.</p>
+          </div>
+          <div class="about-card reveal">
+            <h3 class="about-card-name">Lead technical teams</h3>
+            <p class="about-card-body">I build and mentor engineering teams across continents, and I stay close enough to the work to review it, unblock it and own it.</p>
+          </div>
+          <div class="about-card reveal">
+            <h3 class="about-card-name">Bridge business and engineering</h3>
+            <p class="about-card-body">I turn what customers and executives need into technical plans engineers can build, and turn progress back into terms leaders can act on.</p>
+          </div>
+          <div class="about-card reveal">
+            <h3 class="about-card-name">Turn delivery into standards</h3>
+            <p class="about-card-body">What works once becomes a practice others can repeat. NXS is the open version of that habit.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-block">
+        <h2 class="about-h2 reveal">How I got here</h2>
+        <ol class="about-timeline" reversed>
+          <li class="about-step reveal">
+            <h3 class="about-step-title">2024 – now · Global implementation manager</h3>
+            <p class="about-step-body">I lead the team that builds in-product solutions: bots, automations, AI intents and integrations with Salesforce, Zendesk, Jira, Slack and generative AI.</p>
+          </li>
+          <li class="about-step reveal">
+            <h3 class="about-step-title">2021 – 2023 · Solutions architect</h3>
+            <p class="about-step-body">Enterprise delivery for top-tier gaming and consumer tech companies. My team grew recurring revenue by $1M and cut onboarding time by 18%.</p>
+          </li>
+          <li class="about-step reveal">
+            <h3 class="about-step-title">2019 – 2021 · Senior technical support engineer</h3>
+            <p class="about-step-body">I built an engineering practice inside support from scratch, mentored four engineers, and wrote Python tools and sample apps that made iOS and Android SDK integrations much smoother.</p>
+          </li>
+          <li class="about-step reveal">
+            <h3 class="about-step-title">2018 – 2019 · Software engineer</h3>
+            <p class="about-step-body">Core infrastructure team. I built and released the product packages for every supported OS and wrote tooling that made the product easier to run.</p>
+          </li>
+          <li class="about-step reveal">
+            <h3 class="about-step-title">2015 – 2018 · Technical support engineer</h3>
+            <p class="about-step-body">Mail servers at scale. I wrote the daily automation our NOC ran on, handled escalations for high-profile customers, and wrote knowledge-base articles used worldwide.</p>
+          </li>          <li class="about-step reveal">
+            <h3 class="about-step-title">2013 – 2015 · Linux engineer</h3>
+            <p class="about-step-body">Open-source infrastructure for clients: Zimbra mail, OpenLDAP, MySQL, OpenStack. I led a small support team and sat in on pre-sales calls to design what we'd build.</p>
+          </li>
+        </ol>
+      </div>
+
+      <div class="about-block">
+        <h2 class="about-h2 reveal">Why I wrote NXS</h2>
+        <div class="about-prose reveal">
+          <p>I kept watching the same failure. Something gets built, the person who built it moves on, and nobody left can explain it, change it or move it.</p>
+          <p>AI makes that worse. When code is cheap to write, understanding becomes the scarce thing. NXS is four rules that keep any solution understood and owned, whoever or whatever built it.</p>
+          <p>My foundation is hands-on: Linux, open-source infrastructure, real systems. So the standard is built on how systems actually behave, not on how they look on a slide.</p>
+          <p><a href="/nxs" class="about-card-link">Read the standard →</a></p>
+        </div>
+      </div>
+
+      <div class="about-block">
+        <h2 class="about-h2 reveal">What I'm working toward</h2>
+        <div class="about-prose reveal">
+          <p>Making AI-assisted software implementation reliable, accountable and understandable for the organizations that depend on it, through an open standard, open-source tools and practical guidance anyone can use for free.</p>
+          <p><a href="/impact" class="about-card-link">See the record →</a></p>
+        </div>
+      </div>
+
+      <div class="about-block">
+        <h2 class="about-h2 reveal">Results I've led</h2>
+        <div class="about-grid about-grid--3">
+          <div class="about-card reveal">
+            <div class="about-stat-number">$1M+</div>
+            <p class="about-stat-label">recurring revenue protected and grown through AI automation and delivery engineering</p>
+          </div>
+          <div class="about-card reveal">
+            <div class="about-stat-number">40%</div>
+            <p class="about-stat-label">faster escalation response</p>
+          </div>
+          <div class="about-card reveal">
+            <div class="about-stat-number">35%</div>
+            <p class="about-stat-label">lower customer service costs</p>
+          </div>
+          <div class="about-card reveal">
+            <div class="about-stat-number">30%</div>
+            <p class="about-stat-label">fewer manual support interventions</p>
+          </div>
+          <div class="about-card reveal">
+            <div class="about-stat-number">18%</div>
+            <p class="about-stat-label">faster enterprise onboarding</p>
+          </div>
+          <div class="about-card reveal">
+            <div class="about-stat-number">95%</div>
+            <p class="about-stat-label">of the software release process automated</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-block">
+        <h2 class="about-h2 reveal">Frameworks I use</h2>
+        <div class="about-grid about-grid--3">
+          <div class="about-card reveal">
+            <h3 class="about-card-name">NXS</h3>
+            <p class="about-card-sub">Delivery sovereignty standard</p>
+            <p class="about-card-body">Four rules: logic separate from tools, configuration externalised, every dependency visible, runs anywhere for anyone.</p>
+            <a href="/nxs" class="about-card-link">Read the standard →</a>
+          </div>
+          <div class="about-card reveal">
+            <h3 class="about-card-name">LISP</h3>
+            <p class="about-card-sub">Delivery operating model</p>
+            <p class="about-card-body">Lightweight automation, insight delivery, solution reuse, practical integration: how delivery teams deliver impact.</p>
+          </div>
+          <div class="about-card reveal">
+            <h3 class="about-card-name">SPARK</h3>
+            <p class="about-card-sub">Stretched-scope governance</p>
+            <p class="about-card-body">Scalability, prototyping, advanced innovation, reuse and knowledge sharing: managing technical work that goes beyond standard implementation scope.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-block">
+        <h2 class="about-h2 reveal">Certifications</h2>
+        <ul class="about-certs reveal">
+          <li>AWS Certified Solutions Architect – Associate</li>
+          <li>Microsoft Azure Fundamentals</li>
+          <li>Oracle Database SQL Certified Expert</li>
+          <li>Red Hat Certified Engineer (RHCE)</li>
+          <li>ITIL Foundation</li>
+        </ul>
+      </div>
+
+      <div class="about-block reveal">
+        <h2 class="about-h2">Let's talk</h2>
+        <p class="about-note">Podcasts, interviews, talks, open-source collaboration, or using the tools.</p>
+        <div class="about-cta-actions">
+          <a href="/connect" class="btn btn-primary">Connect</a>
+          <a href="https://www.linkedin.com/in/srivastava-ami" class="btn btn-secondary" rel="noopener noreferrer" target="_blank">Connect on LinkedIn →</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div id="footer-placeholder"></div>
+  <script src="/shared.js"></script>
+</body>
+</html>

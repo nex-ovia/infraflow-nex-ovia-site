@@ -1,42 +1,33 @@
-name: Azure Static Web Apps CI/CD
+name: Azure Static Web Apps CI/CD (manual rollback only)
 
+# Production is Cloudflare Pages (site.yml, branch main). This workflow is kept only so Azure can be
+# redeployed by hand during the 7-day rollback window. It no longer deploys on push or on a schedule.
 on:
-  push:
-    branches:
-      - main
-  pull_request:
-    types: [opened, synchronize, reopened, closed]
-    branches:
-      - main
-  workflow_dispatch: # Allows manual triggering of the workflow from the Actions tab
+  workflow_dispatch:
 
 jobs:
   build_and_deploy_job:
-    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && github.event.action != 'closed')
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || (github.event_name == 'pull_request' && github.event.action != 'closed')
     runs-on: ubuntu-latest
     name: Build and Deploy Job
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           submodules: true
 
-      - name: Install Tailwind CLI
-        run: |
-          curl -sLO https://github.com/tailwindlabs/tailwindcss/releases/latest/download/tailwindcss-linux-x64
-          chmod +x tailwindcss-linux-x64
-          sudo mv tailwindcss-linux-x64 /usr/local/bin/tailwindcss
+      - uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5 # v5.5.0
+        with:
+          go-version-file: tools/go.mod
+          cache-dependency-path: tools/go.sum
 
-      - name: Build Tailwind CSS for Production
+      - name: Build and check nxsite distribution
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          # This command scans your HTML and JS files and builds a production-ready CSS file
-          tailwindcss -i ./styles.css -o ./dist/styles.css --minify
-
-      - name: Prepare Distribution Folder
-        run: |
-          # Copying other static assets to the dist folder for deployment
-          cp index.html dist/
-          cp site.js dist/
-          cp content.json dist/
+          ai=$(sed -n 's/^ai_crawlers *= *"\(.*\)".*/\1/p' infra/env/prod.tfvars)
+          (cd tools && go build -o ../.nxsite ./nxsite)
+          ./.nxsite build -root . -out dist -ai "${ai:-allow_all}"
+          ./.nxsite check -out dist
 
       - name: Build And Deploy
         id: builddeploy
@@ -46,9 +37,10 @@ jobs:
           repo_token: ${{ secrets.GITHUB_TOKEN }}
           action: "upload"
           ###### Repository/Build Configurations ######
-          app_location: "/"          
-          api_location: ""           
-          output_location: "dist"    # Now pointing to the optimized build folder
+          app_location: "dist"
+          api_location: ""
+          output_location: ""
+          skip_app_build: true
           ###### End of Repository/Build Configurations ######
 
   close_pull_request_job:

@@ -1,6 +1,6 @@
 [page]
 id          = "changelog"
-title       = "Changelog — Nexovia Standard"
+title       = "Changelog | Nexovia Standard"
 route       = "/changelog"
 description = "Version history of the Nexovia Standard."
 

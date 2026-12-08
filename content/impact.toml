@@ -1,6 +1,6 @@
 [page]
 id          = "impact"
-title       = "Impact — Nexovia"
+title       = "Impact | Nexovia"
 route       = "/impact"
 description = "A dated, verifiable record of Amit Srivastava's open standard, open-source releases and implementation work."
 

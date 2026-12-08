@@ -60,7 +60,7 @@ var postTmpl = template.Must(template.New("post").Parse(shellTop + `
       <h1 class="blog-title">{{.Post.Title}}</h1>
       {{if .Post.Tags}}<p class="blog-tags">{{range .Post.Tags}}<span class="tag">{{.}}</span> {{end}}</p>{{end}}
       <div class="blog-body">{{.Body}}</div>
-      <p class="blog-byline">— {{.Author}}</p>
+      <p class="blog-byline">By {{.Author}}</p>
     </article>
   </main>
 ` + shellBottom))
@@ -97,7 +97,7 @@ func BlogPostPage(c Config, p Post) (string, error) {
 		return "", err
 	}
 	var b strings.Builder
-	err = postTmpl.Execute(&b, map[string]any{"Lang": orDefault(c.Site.Language, "en"), "Title": p.Title + " — " + c.Site.Name,
+	err = postTmpl.Execute(&b, map[string]any{"Lang": orDefault(c.Site.Language, "en"), "Title": p.Title + " | " + c.Site.Name,
 		"Description": Teaser(p), "Post": p, "Body": body, "Author": c.Author.Name})
 	return b.String(), err
 }
@@ -109,7 +109,7 @@ func BlogIndexPage(c Config, posts []Post) (string, error) {
 		items[i] = indexItem{p, Teaser(p)}
 	}
 	var b strings.Builder
-	err := indexTmpl.Execute(&b, map[string]any{"Lang": orDefault(c.Site.Language, "en"), "Title": "Blog — " + c.Site.Name,
+	err := indexTmpl.Execute(&b, map[string]any{"Lang": orDefault(c.Site.Language, "en"), "Title": "Blog | " + c.Site.Name,
 		"Description": "Writing on the Nexovia Standard, delivery sovereignty and the tools built on it.", "Posts": items})
 	return b.String(), err
 }

@@ -15,6 +15,7 @@ type HeadInput struct {
 	Description string
 	URL         string // absolute canonical URL
 	Image       string // absolute share-image URL (1200x630)
+	ImageAlt    string // alt text for Image; falls back to Title
 	Type        string // "website" or "article"
 	Published   time.Time
 	SiteName    string
@@ -44,6 +45,11 @@ func HeadTags(in HeadInput) (string, error) {
 		line(`<meta property="og:image" content="%s">`, esc(in.Image))
 		line(`<meta property="og:image:width" content="1200">`)
 		line(`<meta property="og:image:height" content="630">`)
+		alt := in.ImageAlt
+		if alt == "" {
+			alt = in.Title
+		}
+		line(`<meta property="og:image:alt" content="%s">`, esc(alt))
 	}
 	if in.Type == "article" && !in.Published.IsZero() {
 		line(`<meta property="article:published_time" content="%s">`, in.Published.Format(time.RFC3339))

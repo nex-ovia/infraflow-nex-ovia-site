@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NXS: the Nexovia Standard — Nexovia</title>
+  <title>NXS: the Nexovia Standard | Nexovia</title>
   <meta name="description" content="NXS is a living framework for owning what gets built, by people or by AI: four questions, four rules and a definition of done.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -226,7 +226,7 @@
             <span class="rule-num">Rule 01</span>
             <h3 class="rule-title">The logic is separate from the tools</h3>
           </div>
-          <div class="rule-body">Every solution has a core: the part that makes decisions and encodes the rules that matter to the business. That core must be identifiable, readable, and independent of any specific tool, vendor, or platform used to deliver it. If the database changes, the email provider changes, or the workflow platform is replaced — the business logic does not change. Only the connection to it does.</div>
+          <div class="rule-body">Every solution has a core: the part that makes decisions and encodes the rules that matter to the business. That core must be identifiable, readable, and independent of any specific tool, vendor, or platform used to deliver it. If the database changes, the email provider changes, or the workflow platform is replaced, the business logic does not change. Only the connection to it does.</div>
           <div class="rule-examples">
             <div>
               <div class="code-block">
@@ -250,7 +250,7 @@ result = crm.create_opportunity(data)</code>
             <span class="rule-num">Rule 02</span>
             <h3 class="rule-title">Configuration never lives inside the solution</h3>
           </div>
-          <div class="rule-body">Every value that changes between environments — credentials, API keys, connection strings, feature flags, resource limits — must live outside the solution itself. It is set in the environment the solution runs in, never baked into the implementation. When this is done right, the exact same solution runs on a local machine, in staging, and in production without modification.</div>
+          <div class="rule-body">Every value that changes between environments (credentials, API keys, connection strings, feature flags, resource limits) must live outside the solution itself. It is set in the environment the solution runs in, never baked into the implementation. When this is done right, the exact same solution runs on a local machine, in staging, and in production without modification.</div>
           <div class="rule-examples">
             <div>
               <div class="code-block">
@@ -272,7 +272,7 @@ result = crm.create_opportunity(data)</code>
             <span class="rule-num">Rule 03</span>
             <h3 class="rule-title">Every external dependency is visible</h3>
           </div>
-          <div class="rule-body">If a solution communicates with anything outside itself — a database, an API, a messaging service, a file system, or a third-party platform — that dependency is named and documented. Documented means: what it is, why it is there, what it provides, and what would need to change if it were replaced. Anyone reading the documentation should see the full surface area without reading the implementation.</div>
+          <div class="rule-body">If a solution communicates with anything outside itself (a database, an API, a messaging service, a file system, or a third-party platform), that dependency is named and documented. Documented means: what it is, why it is there, what it provides, and what would need to change if it were replaced. Anyone reading the documentation should see the full surface area without reading the implementation.</div>
           <div class="rule-examples">
             <div>
               <div class="code-block">

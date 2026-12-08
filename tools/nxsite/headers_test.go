@@ -68,7 +68,7 @@ func TestRedirectsAndNotFound(t *testing.T) {
 	c := testConfig()
 	c.Site.Name = `Ex <b>`
 	nf := NotFoundPage(c)
-	if !strings.Contains(nf, "<title>Page not found — Ex &lt;b&gt;</title>") || strings.Count(nf, "<h1") != 1 {
+	if !strings.Contains(nf, "<title>Page not found | Ex &lt;b&gt;</title>") || strings.Count(nf, "<h1") != 1 {
 		t.Fatalf("404 page wrong:\n%s", nf)
 	}
 	if !strings.Contains(RedirectsFile(), "/sponsor/*  /connect/  301") || !strings.Contains(RedirectsFile(), "/work-with-me/*  /connect/  301") {

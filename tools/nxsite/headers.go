@@ -126,7 +126,7 @@ func StaticWebAppConfig() ([]byte, error) {
 
 // NotFoundPage is a branded 404 using the blog shell (layout and head are filled in by the build).
 func NotFoundPage(c Config) string {
-	return renderShell(c, "Page not found — "+c.Site.Name, "This page does not exist.", `
+	return renderShell(c, "Page not found | "+c.Site.Name, "This page does not exist.", `
   <main class="blog-main">
     <section class="container">
       <p class="section-label">404</p>

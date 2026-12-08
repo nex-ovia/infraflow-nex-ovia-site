@@ -129,6 +129,10 @@ func Build(root, out, aiPolicy string, now time.Time) error {
 			}
 		}
 		in := HeadInput{Title: p.Title, Description: p.Description, Image: defaultImg, Type: "website"}
+		if sc, ok := shareCardFor(p.Route); ok {
+			in.Image = base + "/og/" + sc.Slug + ".png"
+			in.ImageAlt = "Share image: " + sc.Title + ". " + sc.Line
+		}
 		// A page that declares its own canonical (e.g. a redirect page) keeps it.
 		if _, rest, ok := strings.Cut(p.HTML, `<link rel="canonical" href="`); ok {
 			if url, _, ok := strings.Cut(rest, `"`); ok {
@@ -149,7 +153,7 @@ func Build(root, out, aiPolicy string, now time.Time) error {
 		if err != nil {
 			return err
 		}
-		htmlOut = append(htmlOut, render("blog/index.html", idx, "/blog/", HeadInput{Title: "Blog — " + c.Site.Name,
+		htmlOut = append(htmlOut, render("blog/index.html", idx, "/blog/", HeadInput{Title: "Blog | " + c.Site.Name,
 			Description: "Writing on the Nexovia Standard, delivery sovereignty and the tools built on it.", Image: defaultImg, Type: "website"}))
 		sitemap = append(sitemap, SitemapURL{Loc: base + "/blog/"})
 	}
@@ -174,6 +178,9 @@ func Build(root, out, aiPolicy string, now time.Time) error {
 	htmlOut = append(htmlOut, notFound)
 	w.file("404.html", []byte(notFound))
 	w.card("og/default.png", CardOG, c.Site.Tagline, strings.TrimPrefix(base, "https://"))
+	for _, sc := range shareCards {
+		w.card("og/"+sc.Slug+".png", CardOG, sc.Title, sc.Line)
+	}
 
 	sm, err := Sitemap(sitemap)
 	if err != nil {
@@ -260,6 +267,32 @@ func (w *writer) copy(src, rel string) {
 		return
 	}
 	w.file(rel, b)
+}
+
+// shareCard is a page's own 1200x630 share image (og/<Slug>.png), drawn in the default.png style.
+type shareCard struct {
+	Route, Slug, Title, Line string
+}
+
+// shareCards covers the pages that get their own share image. Other routes keep og/default.png.
+// Line must fit on one row (about 65 characters): Card does not wrap the subtitle.
+var shareCards = []shareCard{
+	{"/", "home", "Use AI to ship faster, keep control", "Amit Srivastava: the Nexovia Standard and AI-driven delivery"},
+	{"/nxs/", "nxs", "NXS: the Nexovia Standard", "A living framework for owning what gets built, by people or AI"},
+	{"/ai/", "ai", "How I lead with AI", "Plan, chunk, dispatch, validate, approve. A repeatable workflow."},
+	{"/tools/", "tools", "Free tools built on NXS", "Versions, licenses and stars come straight from GitHub"},
+	{"/about/", "about", "About Amit Srivastava", "Implementation leader and technical strategist, author of NXS"},
+	{"/impact/", "impact", "Impact", "A dated, verifiable record of open standards and delivery"},
+	{"/connect/", "connect", "Connect", "Invite Amit to speak, be interviewed, or collaborate on NXS"},
+}
+
+func shareCardFor(route string) (shareCard, bool) {
+	for _, sc := range shareCards {
+		if sc.Route == route {
+			return sc, true
+		}
+	}
+	return shareCard{}, false
 }
 
 func (w *writer) card(rel string, size image.Point, title, sub string) {

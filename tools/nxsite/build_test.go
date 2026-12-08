@@ -71,7 +71,7 @@ func TestBuildProducesSEOReadySite(t *testing.T) {
 	_, out := buildFixture(t)
 	for _, f := range []string{"index.html", "tools/index.html", "blog/index.html",
 		"blog/first-post/index.html", "404.html", "sitemap.xml", "robots.txt", "feed.xml", "llms.txt",
-		"_headers", "_redirects", "og/default.png", "og/first-post.png", "og/first-post-ig.png", "site.css", "favicon.svg"} {
+		"_headers", "_redirects", "og/default.png", "og/home.png", "og/nxs.png", "og/ai.png", "og/tools.png", "og/about.png", "og/impact.png", "og/connect.png", "og/first-post.png", "og/first-post-ig.png", "site.css", "favicon.svg"} {
 		if _, err := os.Stat(filepath.Join(out, f)); err != nil {
 			t.Errorf("missing %s", f)
 		}

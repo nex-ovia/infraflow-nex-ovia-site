@@ -60,7 +60,7 @@ cta_href  = "/nxs"
 [rules_preview]
 label   = "The Four Rules"
 title   = "Four rules. Every project. No exceptions."
-intro   = "Every NXS solution follows four rules. Each one exists because it directly protects delivery sovereignty — the principle that what you build belongs to you, not to the tool that built it."
+intro   = "Every NXS solution follows four rules. Each one exists because it directly protects delivery sovereignty: the principle that what you build belongs to you, not to the tool that built it."
 cta_label = "Read the full standard →"
 cta_href  = "/nxs"
 
@@ -72,7 +72,7 @@ summary = "The business rules live somewhere identifiable and independent. If th
 [[rules_preview.rule]]
 number  = "02"
 title   = "Configuration externalised"
-summary = "Nothing environment-specific lives inside the solution. It runs identically everywhere — local, staging, production."
+summary = "Nothing environment-specific lives inside the solution. It runs identically everywhere: local, staging, production."
 
 [[rules_preview.rule]]
 number  = "03"
